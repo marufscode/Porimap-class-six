@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পরিমাপের সিমুলেশন ল্যাব</title>
+<meta name="claude:search" content="ষষ্ঠ শ্রেণির বিজ্ঞান প্রথম অধ্যায় (বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ) এর জন্য ইন্টারঅ্যাক্টিভ সিমুলেশন ল্যাব। শিক্ষার্থীরা মাপচোঙে পাথর ফেলে আয়তন মাপে, স্কেলে চোখের অবস্থান বদলে ভুল-সঠিক পাঠ দেখে, দাঁড়িপাল্লায় মার্বেলের ভর বের করে, থার্মোমিটার চালায়, একক রূপান্তর করে, বৈজ্ঞানিক প্রক্রিয়ার ধাপ সাজায় এবং গাছে পানি দেওয়ার পরীক্ষা করে। Virtual science lab, measurement simulation for class six.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d21);--ink:light-dark(#10282d,#e8f3f4);--teal:light-dark(#0b6270,#2aa3b4);--deep:#0b4a55;--sun:#f5c800;--soft:light-dark(#e6f2f3,#14323a);--line:light-dark(#b9d5d9,#2c5560);--red:light-dark(#c8371e,#ff7a5c);--ok:light-dark(#1d7a3a,#6fd68f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri","Nirmala UI","Noto Sans Bengali",sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:22px 16px 0}
+header .in{max-width:1240px;margin:auto}
+header h1{font-size:clamp(28px,5vw,46px);font-weight:700}
+header p{margin:6px 0 16px;color:#cfe7ea;max-width:70ch}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;background:#ffffff1f;font-weight:600;min-height:44px}
+nav a[aria-current=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="in">
+<h1>পরিমাপের সিমুলেশন ল্যাব</h1>
+<p>ষষ্ঠ শ্রেণি · বিজ্ঞান · প্রথম অধ্যায়: বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ। নিচের যেকোনো ল্যাব বেছে নাও, নিজে হাতে করে দেখো।</p>
+<nav id="nav"></nav>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:24px 16px 48px}
+section{display:none}section.on{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){section.on{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--soft);border-radius:18px;padding:16px;min-height:340px;display:flex;align-items:center;justify-content:center}
+.stage svg{width:100%;height:auto;max-height:460px}
+.side h2{font-size:clamp(26px,3.6vw,36px);color:var(--teal);margin-bottom:8px}
+.side .q{font-weight:700;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+input[type=number]{width:120px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--teal)}
+select{min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.msg{min-height:1.6em;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--red)}
+.big{font-size:clamp(34px,6vw,54px);font-weight:700;color:var(--teal);line-height:1}
+.note{font-size:15px;opacity:.8}
+.fact{border-left:0;background:var(--soft);padding:10px 14px;border-radius:12px;margin-top:14px}
+</style>
+<main>
+
+<section id="cylinder">
+<div class="stage"><svg id="cylSvg" viewBox="0 0 360 380" role="img" aria-label="মাপচোঙ"></svg></div>
+<div class="side">
+<h2>মাপচোঙ দিয়ে পাথরের আয়তন</h2>
+<p>মাপচোঙে পানি আছে। পাথরটি ফেলো, পানির উচ্চতা কতটুকু বাড়ল দেখো। পানির সমতলে চোখ রেখে পাঠ নাও।</p>
+<div class="row"><button id="cylDrop">পাথর ফেলো</button><button class="ghost" id="cylNew">নতুন পাথর</button></div>
+<p class="q">আগের পাঠ: <span id="cylA">?</span> মিলি · পরের পাঠ: <span id="cylB">?</span> মিলি</p>
+<div class="row"><label for="cylAns">পাথরের আয়তন =</label><input type="number" id="cylAns"><span>ঘন সেমি</span><button id="cylChk">যাচাই করো</button></div>
+<p class="msg" id="cylMsg"></p>
+<p class="fact">সূত্র: বস্তুর আয়তন = পরের পাঠ − আগের পাঠ। ১ মিলিলিটার = ১ ঘন সেন্টিমিটার (সিসি)।</p>
+</div>
+</section>
+
+<section id="ruler">
+<div class="stage"><svg id="rulSvg" viewBox="0 0 520 300" role="img" aria-label="স্কেল ও চোখের অবস্থান"></svg></div>
+<div class="side">
+<h2>স্কেলে সঠিক পাঠ</h2>
+<p>স্লাইডার দিয়ে চোখ বামে-ডানে সরাও। চোখ ঠিক দাগের উপরে সোজাসুজি থাকলে তবেই সঠিক পাঠ পাওয়া যায়।</p>
+<label for="eye">চোখের অবস্থান</label>
+<input type="range" id="eye" min="-100" max="100" value="60">
+<p>তোমার চোখে পেন্সিলের দৈর্ঘ্য: <span class="big" id="rulRead"></span> সেমি</p>
+<p class="msg" id="rulMsg"></p>
+<div class="row"><button class="ghost" id="rulNew">নতুন পেন্সিল</button></div>
+<p class="fact">চোখ তির্যকভাবে রাখলে পাঠ বেশি বা কম আসে। একে লম্বন ভুল বলে।</p>
+</div>
+</section>
+
+<section id="balance">
+<div class="stage"><svg id="balSvg" viewBox="0 0 440 320" role="img" aria-label="দাঁড়িপাল্লা"></svg></div>
+<div class="side">
+<h2>দাঁড়িপাল্লায় মার্বেলের ভর</h2>
+<p>বাম পাল্লায় ১০০ গ্রামের বাটখারা। ডান পাল্লায় একটি করে মার্বেল দাও যতক্ষণ না দুই পাল্লা সমান হয়।</p>
+<div class="row"><button id="balAdd">মার্বেল দাও +</button><button class="ghost" id="balSub">একটি সরাও −</button><button class="ghost" id="balReset">আবার শুরু</button></div>
+<p>মার্বেলের সংখ্যা: <span class="big" id="balN">0</span></p>
+<p class="msg" id="balMsg"></p>
+<div class="row"><label for="balAns">১টি মার্বেলের ভর =</label><input type="number" id="balAns" step="0.1"><span>গ্রাম</span><button id="balChk">যাচাই করো</button></div>
+<p class="msg" id="balMsg2"></p>
+</div>
+</section>
+
+<section id="thermo">
+<div class="stage"><svg id="thSvg" viewBox="0 0 420 380" role="img" aria-label="থার্মোমিটার"></svg></div>
+<div class="side">
+<h2>থার্মোমিটার ও তাপমাত্রা</h2>
+<p>কী মাপবে বেছে নাও। তাপমাত্রা বাড়লে পারদস্তম্ভ উপরে ওঠে।</p>
+<div class="row"><button class="ghost" data-t="0">বরফ গলা পানি</button><button class="ghost" data-t="37">সুস্থ মানুষের দেহ</button><button class="ghost" data-t="39">জ্বর</button><button class="ghost" data-t="100">ফুটন্ত পানি</button></div>
+<label for="thR">নিজে বদলাও</label>
+<input type="range" id="thR" min="-10" max="110" value="25">
+<p><span class="big" id="thC"></span> °সে · <b id="thF"></b> °ফা · <b id="thK"></b> কেলভিন</p>
+<p class="fact">তাপমাত্রার আন্তর্জাতিক (SI) একক কেলভিন। দৈনন্দিন কাজে সেলসিয়াস ও ফারেনহাইট বেশি ব্যবহার হয়। কেলভিন = সেলসিয়াস + ২৭৩।</p>
+</div>
+</section>
+
+<section id="convert">
+<div class="stage" style="flex-direction:column;align-items:stretch;gap:12px" id="ladder"></div>
+<div class="side">
+<h2>একক রূপান্তর</h2>
+<p>একটি মান ও একক দাও, বাকি এককে কত হয় দেখো।</p>
+<div class="row"><select id="cvKind"><option value="len">দৈর্ঘ্য</option><option value="mass">ভর</option><option value="time">সময়</option><option value="vol">আয়তন</option></select></div>
+<div class="row"><input type="number" id="cvVal" value="1"><select id="cvUnit"></select></div>
+<p class="fact" id="cvRule"></p>
+</div>
+</section>
+
+<section id="steps">
+<div class="stage" style="flex-direction:column;align-items:stretch" id="stBox"></div>
+<div class="side">
+<h2>বৈজ্ঞানিক প্রক্রিয়ার ধাপ সাজাও</h2>
+<p>নিচের কার্ডগুলো এলোমেলো আছে। প্রথম ধাপ থেকে শুরু করে ক্রমানুসারে ক্লিক করো।</p>
+<p class="msg" id="stMsg"></p>
+<div class="row"><button class="ghost" id="stReset">আবার খেলো</button></div>
+<ol id="stDone"></ol>
+</div>
+</section>
+
+<section id="plant">
+<div class="stage"><svg id="plSvg" viewBox="0 0 460 320" role="img" aria-label="দুটি চারাগাছের পরীক্ষা"></svg></div>
+<div class="side">
+<h2>পরীক্ষণ: গাছের কি পানি লাগে?</h2>
+<p>দুটি পাত্রে একই মাটি, একই রকম চারা, একই জায়গা। শুধু একটি জিনিস আলাদা: পানি। দিন বাড়িয়ে দেখো কী হয়।</p>
+<label for="plDay">দিন: <b id="plDayV">০</b></label>
+<input type="range" id="plDay" min="0" max="7" value="0">
+<p class="q">তোমার সিদ্ধান্ত কী?</p>
+<div class="row"><button class="ghost" data-a="1">পানি না পেলে গাছ মারা যায়</button><button class="ghost" data-a="0">মাটির জন্য গাছ মরে</button></div>
+<p class="msg" id="plMsg"></p>
+<p class="fact">ভালো পরীক্ষায় সব কিছু একই রেখে মাত্র একটি জিনিস (চলক) বদলানো হয়।</p>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=id=>document.getElementById(id);
+const labs=[['cylinder','মাপচোঙ'],['ruler','স্কেল'],['balance','দাঁড়িপাল্লা'],['thermo','থার্মোমিটার'],['convert','একক রূপান্তর'],['steps','ধাপ সাজাও'],['plant','পরীক্ষণ']];
+$('nav').innerHTML=labs.map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}</a>`).join('');
+function route(){const k=labs.some(l=>l[0]===location.hash.slice(1))?location.hash.slice(1):'cylinder';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===k));
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.k===k));}
+addEventListener('hashchange',route);route();
+const NS='http://www.w3.org/2000/svg';
+
+/* cylinder */
+let cA,cV,dropped=false,anim=0;
+function cylNew(){cA=[20,25,30,35,40][Math.floor(Math.random()*5)];cV=[5,8,10,12,15][Math.floor(Math.random()*5)];dropped=false;anim=0;$('cylA').textContent=bn(cA);$('cylB').textContent='?';$('cylAns').value='';$('cylMsg').textContent='';drawCyl();}
+function drawCyl(){const top=40,bot=340,max=60,y=v=>bot-(v/max)*(bot-top);const lvl=cA+(dropped?cV*anim:0);
+ let t='';for(let v=0;v<=max;v+=5){const yy=y(v);t+=`<line x1="150" x2="${v%10?165:175}" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-width="1.5"/>`;if(v%10===0)t+=`<text x="120" y="${yy+5}" font-size="14" fill="currentColor" text-anchor="end">${bn(v)}</text>`;}
+ const sy=dropped?bot-26:20+0;
+ $('cylSvg').innerHTML=`<g style="color:var(--ink)"><rect x="148" y="${y(lvl)}" width="104" height="${bot-y(lvl)}" fill="#6ec6e8" opacity=".75"/>
+ <path d="M148 30 V340 Q148 350 158 350 H242 Q252 350 252 340 V30" fill="none" stroke="currentColor" stroke-width="3"/>${t}
+ <ellipse cx="200" cy="${dropped?bot-22:sy}" rx="26" ry="18" fill="#8a7a6a" stroke="#4b3f35" stroke-width="2"/>
+ <line x1="130" x2="270" y1="${y(lvl)}" y2="${y(lvl)}" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="2"/>
+ <text x="280" y="${y(lvl)+5}" font-size="15" fill="var(--red)">${bn(Math.round(lvl))} মিলি</text>
+ <text x="40" y="365" font-size="13" fill="currentColor">চোখ এই লাল দাগের সমতলে রাখো</text></g>`;}
+$('cylDrop').onclick=()=>{if(dropped)return;dropped=true;const s=performance.now();(function f(n){anim=Math.min(1,(n-s)/900);drawCyl();if(anim<1)requestAnimationFrame(f);else $('cylB').textContent=bn(cA+cV);})(s);};
+$('cylNew').onclick=cylNew;
+$('cylChk').onclick=()=>{const m=$('cylMsg');if(!dropped){m.className='msg no';m.textContent='আগে পাথরটি ফেলো!';return;}
+ if(+$('cylAns').value===cV){m.className='msg ok';m.textContent=`ঠিক! ${bn(cA+cV)} − ${bn(cA)} = ${bn(cV)} ঘন সেমি।`;}else{m.className='msg no';m.textContent='আবার দেখো: পরের পাঠ থেকে আগের পাঠ বিয়োগ করো।';}};
+cylNew();
+
+/* ruler */
+let pl=0;
+function rulNew(){pl=[6,7,8,9,10,11,12][Math.floor(Math.random()*7)];drawRul();}
+function drawRul(){const e=+$('eye').value,x0=60,sc=28,penY=120,rulY=170;let t='';
+ for(let i=0;i<=15;i++){const x=x0+i*sc;t+=`<line x1="${x}" x2="${x}" y1="${rulY}" y2="${rulY+22}" stroke="#222" stroke-width="1.5"/><text x="${x}" y="${rulY+40}" font-size="13" text-anchor="middle" fill="#222">${bn(i)}</text>`;
+  if(i<15)for(let j=1;j<10;j++){const xx=x+j*sc/10;t+=`<line x1="${xx}" x2="${xx}" y1="${rulY}" y2="${rulY+(j==5?15:9)}" stroke="#222" stroke-width=".8"/>`;}}
+ const endX=x0+pl*sc,eyeX=endX+e*1.6,eyeY=40;
+ const shift=e*0.012;const read=Math.round((pl+shift)*10)/10;
+ $('rulSvg').innerHTML=`<rect x="40" y="${rulY-4}" width="460" height="60" rx="4" fill="#f4e7a1" stroke="#a8932f"/>${t}
+ <rect x="${x0}" y="${penY}" width="${pl*sc-18}" height="18" fill="#f5c800" stroke="#7a6400"/><polygon points="${endX-18},${penY} ${endX},${penY+9} ${endX-18},${penY+18}" fill="#e8c9a0" stroke="#7a6400"/>
+ <line x1="${eyeX}" y1="${eyeY+12}" x2="${endX+shift*sc}" y2="${rulY}" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="2"/>
+ <g transform="translate(${eyeX},${eyeY})"><ellipse rx="22" ry="12" fill="#fff" stroke="#10282d" stroke-width="2"/><circle r="7" fill="#10282d"/></g>`;
+ $('rulRead').textContent=bn(read.toFixed(1));const m=$('rulMsg');
+ if(Math.abs(e)<8){m.className='msg ok';m.textContent='সঠিক পদ্ধতি! চোখ দাগের ঠিক উপরে।';}else{m.className='msg no';m.textContent=`ভুল পদ্ধতি: চোখ ${e>0?'ডানে':'বামে'} সরে আছে, তাই পাঠ ${e>0?'বেশি':'কম'} আসছে।`;}}
+$('eye').oninput=drawRul;$('rulNew').onclick=rulNew;rulNew();
+
+/* balance */
+let mm,nb=0;
+function balReset(){mm=[4,5,10,20][Math.floor(Math.random()*4)];nb=0;$('balAns').value='';$('balMsg2').textContent='';drawBal();}
+function drawBal(){const right=nb*mm,diff=Math.max(-1,Math.min(1,(right-100)/60)),ang=diff*14;
+ let mb='';for(let i=0;i<nb;i++){mb+=`<circle cx="${-30+(i%8)*9}" cy="${-8-Math.floor(i/8)*9}" r="4.5" fill="hsl(${i*37%360} 70% 55%)" stroke="#333" stroke-width=".6"/>`;}
+ $('balSvg').innerHTML=`<g transform="translate(220,90)"><rect x="-6" y="0" width="12" height="190" fill="#7a5a3a"/><rect x="-60" y="185" width="120" height="14" rx="4" fill="#7a5a3a"/>
+ <g transform="rotate(${ang})"><rect x="-150" y="-4" width="300" height="8" rx="3" fill="#4b3f35"/>
+ <g transform="translate(-140,0) rotate(${-ang})"><line x1="0" y1="0" x2="-30" y2="80" stroke="#555"/><line x1="0" y1="0" x2="30" y2="80" stroke="#555"/><path d="M-45 80 Q0 105 45 80Z" fill="#c9a227"/><rect x="-16" y="54" width="32" height="26" rx="3" fill="#555"/><text y="72" font-size="12" fill="#fff" text-anchor="middle">১০০ গ্রা</text></g>
+ <g transform="translate(140,0) rotate(${-ang})"><line x1="0" y1="0" x2="-30" y2="80" stroke="#555"/><line x1="0" y1="0" x2="30" y2="80" stroke="#555"/><path d="M-45 80 Q0 105 45 80Z" fill="#c9a227"/><g transform="translate(0,80)">${mb}</g></g></g>
+ <polygon points="-8,-8 8,-8 0,8" fill="var(--red)"/></g>`;
+ $('balN').textContent=bn(nb);const m=$('balMsg');
+ if(right===100){m.className='msg ok';m.textContent=`সাম্যাবস্থা! ${bn(nb)}টি মার্বেলের ভর = ১০০ গ্রাম।`;}else{m.className='msg';m.textContent=right<100?'ডান পাল্লা হালকা, আরও মার্বেল দাও।':'ডান পাল্লা ভারী হয়ে গেছে, একটি সরাও।';}}
+$('balAdd').onclick=()=>{if(nb<40){nb++;drawBal();}};$('balSub').onclick=()=>{if(nb>0){nb--;drawBal();}};$('balReset').onclick=balReset;
+$('balChk').onclick=()=>{const m=$('balMsg2');if(nb*mm!==100){m.className='msg no';m.textContent='আগে পাল্লা দুটো সমান করো।';return;}
+ if(Math.abs(+$('balAns').value-mm)<0.01){m.className='msg ok';m.textContent=`ঠিক! ১০০ ÷ ${bn(nb)} = ${bn(mm)} গ্রাম।`;}else{m.className='msg no';m.textContent='১০০ কে মার্বেলের সংখ্যা দিয়ে ভাগ করো।';}};
+balReset();
+
+/* thermometer */
+function drawTh(c){const top=40,bot=300,y=v=>bot-((v+10)/120)*(bot-top);let t='';
+ for(let v=-10;v<=110;v+=10){t+=`<line x1="175" x2="190" y1="${y(v)}" y2="${y(v)}" stroke="currentColor"/><text x="168" y="${y(v)+5}" font-size="13" text-anchor="end" fill="currentColor">${bn(v)}</text>`;
+  const f=Math.round(v*9/5+32);t+=`<line x1="230" x2="245" y1="${y(v)}" y2="${y(v)}" stroke="currentColor"/><text x="252" y="${y(v)+5}" font-size="13" fill="currentColor">${bn(f)}</text>`;}
+ $('thSvg').innerHTML=`<g style="color:var(--ink)"><text x="150" y="25" font-size="15" fill="currentColor" text-anchor="middle">°সে</text><text x="262" y="25" font-size="15" fill="currentColor" text-anchor="middle">°ফা</text>
+ <rect x="195" y="30" width="30" height="280" rx="15" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/><circle cx="210" cy="330" r="28" fill="#c8371e" stroke="currentColor" stroke-width="2.5"/>
+ <rect x="203" y="${y(c)}" width="14" height="${325-y(c)}" fill="#c8371e"/>${t}</g>`;
+ $('thC').textContent=bn(c);$('thF').textContent=bn(Math.round((c*9/5+32)*10)/10);$('thK').textContent=bn(c+273);$('thR').value=c;}
+$('thR').oninput=e=>drawTh(+e.target.value);document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>drawTh(+b.dataset.t));drawTh(25);
+
+/* converter */
+const U={len:[['কিলোমিটার',1000],['মিটার',1],['সেন্টিমিটার',0.01],['মিলিমিটার',0.001]],mass:[['মেট্রিক টন',1000],['কুইন্টাল',100],['কিলোগ্রাম',1],['গ্রাম',0.001],['মিলিগ্রাম',0.000001]],time:[['দিন',86400],['ঘণ্টা',3600],['মিনিট',60],['সেকেন্ড',1]],vol:[['লিটার',1000],['মিলিলিটার (সিসি)',1]]};
+const R={len:'১ কিমি = ১০০০ মি · ১ মি = ১০০ সেমি · ১ সেমি = ১০ মিমি',mass:'১ মেট্রিক টন = ১০ কুইন্টাল · ১ কুইন্টাল = ১০০ কেজি · ১ কেজি = ১০০০ গ্রাম · ১ গ্রাম = ১০০০ মিগ্রা',time:'১ দিন = ২৪ ঘণ্টা · ১ ঘণ্টা = ৬০ মিনিট · ১ মিনিট = ৬০ সেকেন্ড',vol:'১ লিটার = ১০০০ মিলিলিটার = ১০০০ সিসি'};
+const fmt=x=>{if(!isFinite(x))return '';let s=Math.abs(x)>=0.001||x===0?(+x.toPrecision(8)).toLocaleString('en-US',{maximumFractionDigits:6}):x.toExponential(3);return bn(s);};
+function cvUnits(){const k=$('cvKind').value;$('cvUnit').innerHTML=U[k].map((u,i)=>`<option value="${i}">${u[0]}</option>`).join('');$('cvUnit').value=k==='len'?1:k==='mass'?2:0;$('cvRule').textContent=R[k];cv();}
+function cv(){const k=$('cvKind').value,v=+$('cvVal').value||0,base=v*U[k][+$('cvUnit').value][1];
+ $('ladder').innerHTML=U[k].map(u=>`<div style="background:var(--bg);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>${u[0]}</b><span class="big" style="font-size:28px">${fmt(base/u[1])}</span></div>`).join('');}
+$('cvKind').onchange=cvUnits;$('cvUnit').onchange=cv;$('cvVal').oninput=cv;cvUnits();
+
+/* steps */
+const ST=['প্রশ্ন/সমস্যা নির্বাচন','বিদ্যমান তথ্য সংগ্রহ','সম্ভাব্য ফলাফল অনুমান','পরীক্ষার পরিকল্পনা ও উপকরণ তৈরি','পর্যবেক্ষণ ও উপাত্ত সংগ্রহ','প্রাপ্ত উপাত্ত বিশ্লেষণ','সম্ভাব্য ফলাফল গ্রহণ বা বর্জন','ফল প্রকাশ'];
+let nx=0;
+function stReset(){nx=0;$('stDone').innerHTML='';$('stMsg').textContent='';const sh=ST.map((s,i)=>i).sort(()=>Math.random()-.5);
+ $('stBox').innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px">${sh.map(i=>`<button class="ghost" data-i="${i}" style="background:var(--bg);min-height:70px">${ST[i]}</button>`).join('')}</div>`;
+ $('stBox').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=$('stMsg');if(+b.dataset.i===nx){b.disabled=true;b.style.opacity=.35;$('stDone').insertAdjacentHTML('beforeend',`<li>${ST[nx]}</li>`);nx++;
+  if(nx===ST.length){m.className='msg ok';m.textContent='দারুণ! সব ধাপ ঠিক ক্রমে সাজিয়েছ।';}else{m.className='msg ok';m.textContent='ঠিক! পরের ধাপ খোঁজো।';}}
+  else{m.className='msg no';m.textContent=`এটা ${bn(nx+1)} নম্বর ধাপ না। আবার ভাবো।`;}});}
+$('stReset').onclick=stReset;stReset();
+
+/* plant */
+function drawPl(d){const w=0, dry=Math.min(1,d/5);
+ const plant=(x,dr)=>{const bend=dr*70,col=`hsl(${110-dr*70} ${60-dr*25}% ${35+dr*15}%)`;
+  return `<path d="M${x} 230 Q${x+bend*.3} ${170+dr*10} ${x+bend*.6} ${130+dr*50}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="${x-22+bend*.4}" cy="${175+dr*30}" rx="22" ry="9" fill="${col}" transform="rotate(${-25+dr*70} ${x-22+bend*.4} ${175+dr*30})"/>
+  <ellipse cx="${x+22+bend*.4}" cy="${160+dr*35}" rx="22" ry="9" fill="${col}" transform="rotate(${25+dr*60} ${x+22+bend*.4} ${160+dr*35})"/>
+  <circle cx="${x+bend*.6}" cy="${126+dr*50}" r="10" fill="${dr>.6?'#9a7b4f':'#e84a6f'}"/>`;};
+ const pot=x=>`<path d="M${x-55} 230 H${x+55} L${x+42} 300 H${x-42}Z" fill="#b5653b"/><rect x="${x-58}" y="222" width="116" height="12" rx="3" fill="#9a522e"/>`;
+ $('plSvg').innerHTML=`${pot(120)}${pot(340)}${plant(120,0)}${plant(340,dry)}
+ <text x="120" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">পাত্র ক: পানি দেওয়া হয়</text>
+ <text x="340" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">পাত্র খ: পানি দেওয়া হয় না</text>
+ ${d>0?`<g fill="#3aa0e0">${[0,1,2].map(i=>`<path d="M${100+i*20} ${70+i*6} q6 10 0 14 q-6 -4 0 -14z"/>`).join('')}</g>`:''}`;
+ $('plDayV').textContent=bn(d);}
+$('plDay').oninput=e=>drawPl(+e.target.value);drawPl(0);
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const m=$('plMsg');if(+$('plDay').value<4){m.className='msg no';m.textContent='আগে কয়েক দিন অপেক্ষা করো (দিন বাড়াও), তারপর সিদ্ধান্ত নাও।';return;}
+ if(b.dataset.a==='1'){m.className='msg ok';m.textContent='ঠিক! দুই পাত্রে মাটি একই ছিল, পার্থক্য শুধু পানিতে। তাই পানি না পেয়ে গাছ মারা গেছে।';}else{m.className='msg no';m.textContent='দুই পাত্রে মাটি তো একই ছিল! কোন জিনিসটি আলাদা ছিল?';}});
+}
+</script>
+</body>
+</html>
